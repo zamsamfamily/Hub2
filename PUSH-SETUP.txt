@@ -1,0 +1,48 @@
+SETTING UP BUILT-IN iPHONE NOTIFICATIONS
+=========================================
+You do this once. It takes about 10 minutes and costs nothing.
+You need: the file "notification-server-PRIVATE-worker.js", and an email address.
+
+IMPORTANT: the worker file contains a secret key. Do NOT upload it to GitHub.
+Only paste it into Cloudflare as described below.
+
+PART 1 - Put the server online (free Cloudflare account)
+---------------------------------------------------------
+1. Go to cloudflare.com and sign up with your email (no card needed). Confirm your email.
+2. In the dashboard open "Workers & Pages" (left menu) and tap "Create".
+3. Choose "Create Worker" (or "Start with Hello World"). Name it:  zamsam-push
+   Tap "Deploy".
+4. Tap "Edit code". Select everything in the editor and delete it.
+5. Open notification-server-PRIVATE-worker.js, copy ALL of it and paste it into the editor.
+6. Near the top find this line and put YOUR email address in place of CHANGE-ME@example.com:
+       const CONTACT = "mailto:CHANGE-ME@example.com";
+   (Apple requires a real contact address. It is only sent to Apple, never shown to anyone.)
+7. Tap "Deploy" again.
+8. Copy the address shown for your worker. It looks like:
+       https://zamsam-push.yourname.workers.dev
+   Opening it in a browser should say: "ZAMSAM notification sender is running."
+
+PART 2 - Turn it on in the app (do this on BOTH iPhones)
+---------------------------------------------------------
+1. Update the app first (upload index.html and sw.js to GitHub), then reopen it from the
+   Home Screen icon until Settings shows version 2026.12.18-i.
+2. Settings > "This phone belongs to": pick Zach or Samira.
+3. Settings > "Phone notifications": paste your worker address and tap "Save address".
+   (Only one phone needs to do this. The other phone picks it up by itself.)
+4. Tap "Turn on notifications" and tap Allow when your iPhone asks.
+   The app now also appears in iPhone Settings > Notifications.
+5. Tap "Send test". A notification should appear within a few seconds.
+
+Then every change one of you makes is sent to the other phone, even when the app is closed.
+
+IF THE TEST DOES NOT ARRIVE
+- The app must be opened from its Home Screen icon (not from Safari) and your iPhone needs iOS 16.4 or newer.
+- Check iPhone Settings > Notifications > ZAMSAM Hub is allowed, and Focus / Do Not Disturb is off.
+- Tap "Turn off notifications" then "Turn on notifications" again.
+- The status line in the app tells you which phone is on and which is not.
+- If nothing works, the free "ntfy app" method further down the same Settings screen still works.
+
+PRIVACY
+- Your changes go: your phone > your own Cloudflare worker > Apple's notification service > your partner's phone.
+- Nothing is stored on the worker. It only forwards the message.
+- "Show details: off" sends only "3 changes" instead of the text.

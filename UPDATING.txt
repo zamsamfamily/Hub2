@@ -1,0 +1,13 @@
+How updates reach both phones
+=============================
+When you change the app, upload the changed files to your GitHub repository (replace the old ones, same names) and tap Commit changes.
+GitHub Pages republishes in about 1-2 minutes.
+
+On each phone, just open the app with internet on. It checks for a newer version every time it opens and uses it straight away.
+Nothing to reinstall, no new Home Screen icon, and your saved data is kept.
+If a phone has no signal it opens the last version it saved and updates the next time it is online.
+
+The very first time (moving from the old version to this one) a phone may need the app closed and reopened 2-3 times before the new version shows.
+If you ever think a phone is stuck on an old version: close the app fully (swipe it away), wait a minute, open it again with internet on.
+
+Your lists (groceries, notes, calendar, photos) are separate from the app files, so updating the app never erases them.
